@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "@fontsource-variable/alexandria/wght.css";
+
+/* ==========================================================================
+   ONEXT design tokens. Every colour, size and curve in the UI comes from here.
+   Olive and gold are the medians sampled from the official logo file.
+   ========================================================================== */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  --color-olive: #424e1f;         /* logo olive: primary brand surface + text accent */
+  --color-olive-deep: #2c3515;    /* dark bands */
+  --color-olive-soft: #6b7746;    /* secondary marks on light */
+  --color-olive-mist: #e9ecdd;    /* tinted surface */
+
+  --color-gold: #c89236;          /* logo gold: actions and highlights, never small text on white */
+  --color-gold-bright: #e0ae55;   /* gold on dark surfaces, button hover */
+  --color-gold-ink: #835911;      /* gold that passes AA as text on paper */
+  --color-gold-mist: #f6ebd5;
+
+  --color-charcoal: #1f211b;      /* body text, strong surfaces */
+  --color-ash: #5b5f53;           /* secondary text */
+  --color-line: #dddfd4;          /* hairlines */
+  --color-field: #85897b;         /* input borders, 3:1 on white */
+  --color-paper: #fbfaf7;         /* page background */
+  --color-sand: #f3f2eb;          /* quiet alternate surface */
+
+  --color-danger: #a3301f;
+  --color-danger-mist: #fbeae6;
+
+  --font-sans: "Alexandria Variable", "Segoe UI", Tahoma, sans-serif;
+
+  /* 8-level type scale: compact, with only a small step up on desktop */
+  --text-*: initial;
+  --text-display: clamp(1.5rem, 1.2rem + 1.4vw, 2.375rem);
+  --text-display--line-height: 1.45;
+  --text-display--font-weight: 650;
+  --text-h1: clamp(1.3125rem, 1.15rem + 0.8vw, 1.75rem);
+  --text-h1--line-height: 1.45;
+  --text-h1--font-weight: 650;
+  --text-h2: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-h2--line-height: 1.5;
+  --text-h2--font-weight: 600;
+  --text-h3: 1.0625rem;
+  --text-h3--line-height: 1.55;
+  --text-h3--font-weight: 600;
+  --text-h4: 0.9375rem;
+  --text-h4--line-height: 1.6;
+  --text-h4--font-weight: 600;
+  --text-lead: 1rem;
+  --text-lead--line-height: 1.85;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.75;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.65;
+
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  --breakpoint-nav: 62rem;
+  --ease-out: cubic-bezier(0.2, 0.75, 0.25, 1);
+
+  --animate-spin-slow: spin-slow 140s linear infinite;
+  --animate-rise: rise 0.3s var(--ease-out) both;
+}
+
+@keyframes rise { from { transform: translateY(8px); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes travel { to { offset-distance: 100%; } }
+@keyframes pulse-soft { 50% { opacity: 0.5; } }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper font-sans text-body text-charcoal antialiased; font-weight: 380; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-gold-mist); color: var(--color-olive-deep); }
+  button, summary, select, [role="button"], label[for] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  a, button, summary { touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: var(--color-gold-bright); }
+  main:focus { outline: none; }
+}
+
+@utility shell { width: min(100% - 2rem, 68rem); margin-inline: auto; @media (width >= 48rem) { width: min(100% - 4rem, 68rem); } }
+@utility section { padding-block: clamp(2.25rem, 4.5vw, 3.75rem); }
+/* Swept corner echoing the orbit in the logo; used on track panels only */
+@utility orbit-corner { border-radius: var(--radius-lg); border-start-end-radius: clamp(36px, 5vw, 60px); }
+/* Latin runs inside Arabic copy */
+@utility latin { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+@layer components {
+  .control {
+    @apply block min-h-11 w-full rounded-md border border-field bg-white px-3.5 py-2 text-[1rem] leading-relaxed md:text-body text-charcoal transition-colors;
+  }
+  .control:hover { border-color: var(--color-olive); }
+  .control:focus { outline: 3px solid color-mix(in srgb, var(--color-gold) 45%, transparent); outline-offset: 0; border-color: var(--color-olive); }
+  .control[aria-invalid="true"] { border-color: var(--color-danger); background: var(--color-danger-mist); }
+  .control::placeholder { color: #6f7367; }
+  select.control {
+    appearance: none; padding-inline-end: 2.75rem; text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23424e1f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: left 0.9rem center;
+  }
+  .link-arrow svg { transition: transform 0.25s var(--ease-out); }
+  .link-arrow:hover svg, .group:hover .link-arrow svg { transform: translateX(-5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Mobile drawer: slides in from the inline end, in step with the native dialog lifecycle */
+.drawer { transform: translateX(-100%); transition: transform 0.22s ease-in, display 0.22s allow-discrete, overlay 0.22s allow-discrete; }
+.drawer::backdrop { background: rgb(31 33 27 / 0); transition: background 0.22s, display 0.22s allow-discrete, overlay 0.22s allow-discrete; }
+.drawer[open] { transform: none; transition-duration: 0.32s; transition-timing-function: var(--ease-out); }
+.drawer[open]::backdrop { background: rgb(31 33 27 / 0.55); }
+@starting-style {
+  .drawer[open] { transform: translateX(-100%); }
+  .drawer[open]::backdrop { background: rgb(31 33 27 / 0); }
+}
+body:has(dialog[open]) { overflow: hidden; }
