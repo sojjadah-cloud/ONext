@@ -9,11 +9,11 @@ import type { Institution } from "@/lib/types";
 
 export function VisionMission() {
   return (
-    <div className="grid gap-5 rounded-lg bg-olive p-5 text-white md:grid-cols-2 md:gap-10 md:p-8">
+    <div className="grid gap-3 md:grid-cols-2 md:gap-4">
       {[["الرؤية", vision], ["الرسالة", mission]].map(([title, text], i) => (
-        <div key={title} className={i ? "border-white/25 max-md:border-t max-md:pt-5 md:border-s md:ps-10" : ""}>
-          <h3 className="text-h3 text-gold-bright">{title}</h3>
-          <p className="mt-1.5 text-white/90">{text}</p>
+        <div key={title} className={clsx("orbit-corner p-5 md:p-7", i ? "bg-olive-mist" : "bg-olive text-white")}>
+          <h3 className={clsx("text-h2", i ? "text-olive" : "text-gold-bright")}>{title}</h3>
+          <p className="mt-2">{text}</p>
         </div>
       ))}
     </div>

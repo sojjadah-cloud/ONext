@@ -12,7 +12,7 @@ export const site = {
 export const mainNav = [
   { href: "/", label: "الرئيسية" },
   { href: "/about", label: "عن المبادرة" },
-  { href: "/month", label: "جامعة الشهر" },
+  { href: "/month", label: "مؤسسة الشهر" },
   { href: "/tracks", label: "المسارات" },
   { href: "/talents", label: "الموهوبون" },
   { href: "/contact", label: "تواصل معنا" },

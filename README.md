@@ -16,7 +16,7 @@ npm run dev
 | `npm run typecheck` | فحص الأنواع |
 
 - كلمة مرور قسم التسجيل: `REGISTRATION_PASSWORD` في ملف `.env.local`. أعد تشغيل الخادم بعد تغييرها.
-- جامعة كل شهر: `src/data/schedule.ts`.
+- مؤسسة كل شهر: `src/data/schedule.ts`.
 - شعارات المؤسسات: ضع الملف في `public/logos` وأضف سطره في `src/data/institutions.ts`.
 
 ```
